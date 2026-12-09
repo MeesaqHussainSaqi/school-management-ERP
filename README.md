@@ -1,109 +1,82 @@
-# School Management System — Engineering Portfolio Sample
+# School Management ERP — Engineering Portfolio
 
-A **sanitized, source-derived portfolio sample** prepared from the private `sms` (Laravel) and
-`sms_front` (React/TypeScript) repositories.
-
-> **Portfolio sample.** This is a curated set of representative excerpts and architecture notes,
-> not a complete runnable copy of the original application. The original repositories are unchanged.
+A source-derived portfolio project based on an independently developed multi-school / multi-campus ERP application. The public repository contains a broad copy of the Laravel backend modules, with payment-gateway integrations and sensitive operational material intentionally excluded.
 
 ## Project overview
 
-The source application is a multi-school / multi-campus school-management platform with
-separate Laravel API and React/TypeScript frontend repositories.
+The application is designed to support multiple schools and campuses through a Laravel API and a React/TypeScript client.
 
-### Observed technology stack
+### Technology
 
-- **Backend:** PHP 8.2+, Laravel 11, Laravel Sanctum, Spatie Laravel Permission, MySQL-compatible
-  relational data model, Stripe PHP SDK.
-- **Frontend:** React 18, TypeScript, Vite, Redux Toolkit, Axios, React Router.
-- **Integration:** REST API services, token-based authentication, campus selection, role and
-  permission-aware routes.
+- **Backend:** PHP 8.2+, Laravel 11, Laravel Sanctum, Spatie Laravel Permission, relational database.
+- **Frontend:** React, TypeScript, Vite, Redux Toolkit, Axios, React Router.
+- **Architecture:** REST APIs, controller/service/repository separation, Eloquent models, request validation, API resources, role- and permission-based access, campus-scoped context.
 
-### Representative functional areas observed in the source
+## Backend modules included
 
-- School and campus management
-- User, role, and permission management
-- Student profiles and enrollments
-- Academic years, classes, and sections
-- Attendance marking and reporting
-- Student promotion and transfer workflows
-- Fee structures, invoices, and payment integration
+The `backend/` directory contains source for the core backend modules, including:
+
+- School, campus, class, section, and academic-year management.
+- User authentication, profiles, roles, permissions, and campus mappings.
+- Student profiles, guardians, enrollment, academic records, documents, promotion, and transfer.
+- Attendance, holidays, leave applications, biometric device/log models, and events.
+- Fee types, fee structures, discounts, invoices, concessions, payment records, advance balances, and invoice generation.
+- Shared services, repositories and interfaces, models, controllers, requests, resources, middleware, traits, configuration, routes, and database migrations.
+
+The frontend directory currently contains selected API-service examples rather than the complete React application.
 
 ## Architecture at a glance
 
 ```text
 React + TypeScript client
-  ├── Views / feature modules
-  ├── Typed feature API services
+  ├── Feature modules and views
+  ├── Typed API services
   ├── Shared Axios API client
-  └── Redux-backed authentication and session state
+  └── Authentication and session state
              │ REST / JSON
              ▼
 Laravel API
-  ├── API routes and controllers
+  ├── Routes, controllers, and request validation
   ├── Service layer (business workflows)
   ├── Repository interfaces / implementations
-  ├── Eloquent models and relational schema
+  ├── API resources and Eloquent models
+  ├── Relational schema and migrations
   ├── Sanctum authentication
-  └── Campus-scoped permissions
+  └── Role-, permission-, and campus-scoped access
 ```
 
-## Selected engineering examples
+## Payment integration exclusion
 
-1. `backend/StudentEnrollmentRepository.php` — repository implementation for active
-   enrollments, campus/class/section filters, and roll-number generation.
-2. `backend/StudentEnrollmentService.excerpt.php` — selected enrollment workflow excerpt,
-   showing transaction boundaries, previous-current enrollment handling, and resource response.
-3. `backend/AttendanceService.excerpt.php` — selected attendance-marking workflow excerpt,
-   showing batch processing and update-or-create behavior.
-4. `frontend/ApiService.ts` — shared Axios wrapper used by feature services.
-5. `frontend/AttendanceService.excerpt.ts` — typed API functions for attendance operations.
+As requested, **the Stripe integration and its configuration are not included**. The portfolio copy excludes Stripe-specific controllers, services, webhook handling, card/autopay components, gateway-specific repositories/models/migrations, Stripe SDK dependency, and Stripe environment/configuration entries. The ordinary fee-management and fee-recording functionality remains where it is independent of the gateway integration.
 
-The excerpts retain the structure and concepts observed in the private source but are shortened
-for a focused portfolio review. They should not be interpreted as the full production codebase.
+## Local setup and limitations
 
-## Local setup
+This repository is a portfolio source copy, not a verified turnkey deployment. It does not include:
+- Environment files or real credentials.
+- Composer lockfile or installed dependencies.
+- Production database dumps or real records.
+- Seeders and production fixtures.
+- Uploaded documents, images, or customer/student assets.
+- The complete React frontend.
 
-This sample is intentionally **not a complete deployable application**. It does not include
-the full Laravel or React projects, database schema, dependency lockfiles, production settings,
-or real service credentials.
+To run it locally, configure a fresh environment, install dependencies, create a development database, review the migrations, and use synthetic data only. The Composer dependency manifest was copied without the Stripe SDK; regenerate a lockfile with Composer after reviewing the dependencies.
 
-To build a runnable demo, create a separate demo dataset, replace environment-specific
-configuration with placeholders, and complete a full source and dependency review.
+## Security and privacy
 
-## Security and privacy exclusions
+The copy excludes environment files, credentials, private keys, production data, deployment-specific identifiers, uploaded assets, and seeders. A credential-pattern scan was used during preparation, but this is **not a comprehensive security audit**. Review every file before using this public repository in a professional or academic application. If any real credentials were previously committed to either source repository, revoke or rotate them.
 
-This sample intentionally excludes:
+## Ownership
 
-- `.env` and environment-specific files
-- Deployment hosts and infrastructure identifiers
-- Stripe or other service keys
-- Database dumps and production data
-- Student, guardian, staff, or customer records
-- Seeders and local test fixtures pending a full data audit
-- Uploaded documents, images, and other potentially identifying assets
-- Authentication tokens, private keys, and credentials
+The author has confirmed that they are the sole author and are authorized to publish the included backend code. The original private source repositories were not modified.
 
-The source frontend repository contains tracked environment files. Those files are not copied here.
-Any real secret that may have been committed should be revoked or rotated, even if the repository
-was private. A frontend `VITE_*` value is bundled into browser code and must never be treated as
-a secret.
+## Status
 
-## Ownership and attribution
+- [x] Core Laravel application source copied into `backend/`.
+- [x] Core database migrations and configuration copied.
+- [x] Stripe integration and Stripe configuration excluded.
+- [x] Environment placeholders reviewed and Stripe placeholder removed.
+- [ ] Full manual security and privacy audit.
+- [ ] Local dependency installation and application test run.
+- [ ] Complete frontend source review and publication, if desired.
 
-Prepared as a portfolio sample from the author's private school-management system repositories.
-The author should confirm that all included code is owned by them and that no employer, client,
-school, student, or third-party contractual restrictions apply before relying on or extending
-this sample for professional or academic submission.
-
-## Status and limitations
-
-- [x] Source repositories located and inspected
-- [x] Initial architecture and feature inventory prepared
-- [x] Curated portfolio sample assembled
-- [x] Sample uploaded to GitHub
-- [ ] Full repository-wide secret / personal-data audit
-- [ ] Ownership and permission review
-- [ ] Review of excerpts and technical accuracy
-
-This is a curated code sample, not a security-audited or production-ready release.
+This project demonstrates practical experience with enterprise application architecture, multi-campus data modelling, access control, student lifecycle workflows, attendance, and fee management.
