@@ -52,7 +52,7 @@ As requested, **the Stripe integration and its configuration are not included**.
 ## Local setup and limitations
 
 This repository is a portfolio source copy, not a verified turnkey deployment. It does not include:
-- Environment files or real credentials.
+- Real `.env` files, environment-specific values, or real credentials. The root `.env.example` contains only a local placeholder API URL.
 - Composer lockfile or installed dependencies.
 - Production database dumps or real records.
 - Seeders and production fixtures.
