@@ -50,9 +50,9 @@ return new class extends Migration
                 'other'
             ])->default('cash');
             
-            $table->string('transaction_reference', 100)->nullable(); // Bank/Online transaction ID// Points to autopay_charge_attempts.id for now (Stripe). Future gateways resolve
-            // this against their own attempt/transaction table via payment_gateway.
-            $table->string('gateway_transaction_id', 100)->nullable();
+            $table->string('transaction_reference', 100)->nullable(); // Bank/Online transaction ID
+
+            // ============================================
             
             // ============================================
             // CHEQUE DETAILS
@@ -115,7 +115,8 @@ return new class extends Migration
             $table->index(['payment_date', 'status']);
             $table->index('fee_invoice_id');
             $table->index(['is_advance', 'advance_balance']);
-            $table->index(['school_id', 'campus_id', 'payment_date']);});
+            $table->index(['school_id', 'campus_id', 'payment_date']);
+        });
     }
 
     /**
