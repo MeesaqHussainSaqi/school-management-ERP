@@ -1,27 +1,33 @@
 # Architecture Notes
 
-## Backend responsibilities
+## Backend structure
 
-The Laravel source separates business workflows into services and data access into repositories.
-For example, the student-enrollment service coordinates a transaction and delegates enrollment
-creation to a repository. The repository encapsulates queries for active enrollments at school,
-campus, class, and section levels.
+The Laravel backend is organized around a layered API architecture:
 
-## Frontend responsibilities
+- **Routes and controllers** expose REST endpoints and coordinate HTTP requests.
+- **Form requests** centralize validation and authorization rules.
+- **Services** implement business workflows and coordinate transactions.
+- **Repositories and interfaces** encapsulate data access and provide clear service dependencies.
+- **Eloquent models** represent schools, campuses, users, students, academic records, attendance, fee structures, invoices, and related entities.
+- **API resources** shape responses independently from persistence models.
+- **Middleware and permissions** enforce authentication and selected-campus context.
 
-The React client uses feature-specific API service modules. Those modules call a shared Axios
-wrapper, allowing common request configuration and response handling to remain centralized.
-The attendance service exposes typed functions for retrieving students, marking attendance,
-querying attendance by date, and retrieving reports.
+## Functional domains
+
+The included source covers school/campus administration, users and role/permission management, student lifecycle operations, academic years, classes and sections, attendance, holidays, leave, events, and fee management. Fee functionality includes structures, discounts, invoices, receipts, allocations, and advance balances.
 
 ## Multi-campus context
 
-The API route structure separates authenticated endpoints that do not require a selected campus
-from endpoints grouped behind campus-context middleware. The frontend includes a school/campus
-selection flow and requests a regenerated token after a campus is selected.
+The API distinguishes authenticated endpoints that do not require a selected campus from endpoints that require campus context. Middleware sets the active campus, while authorization uses role and permission checks scoped to the user's access.
+
+## Frontend responsibilities
+
+The React/TypeScript client uses feature-specific API service modules and a shared Axios API wrapper. The portfolio copy currently includes selected frontend API-service examples, not the complete frontend application.
+
+## Payment integration boundary
+
+Stripe-specific integration code and configuration have been excluded from this public copy. Gateway accounts, card storage/autopay, Stripe webhook handling, gateway-specific services, SDK dependency, and gateway-specific schema/configuration are intentionally omitted. Ordinary fee management and manual fee records are retained where independent of the excluded integration.
 
 ## Data and privacy boundary
 
-The original system models sensitive education records. This portfolio sample therefore
-contains no real student data, guardian data, school identifiers, production hosts, or database
-exports. Any future runnable demo should use synthetic records only.
+The original system models sensitive education and financial records. This repository contains source code only; production database exports, real student/guardian/staff records, credentials, deployment settings, uploaded assets, and seeders are excluded. Any local demonstration should use synthetic data only.
