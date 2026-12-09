@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+dist/
+build/
+storage/
+bootstrap/cache/
+*.sql
+*.sqlite
+*.db
+.DS_Store
